@@ -53,23 +53,25 @@
         #mini-map-container { position: absolute; top: 140px; right: 20px; width: 120px; height: 120px; background: rgba(5, 5, 20, 0.7); border: 1px solid rgba(0, 255, 204, 0.5); border-radius: 50%; overflow: hidden; z-index: 15; pointer-events: none; display: none; box-shadow: 0 0 15px rgba(0,0,0,0.5); }
         #mini-map-canvas { width: 100%; height: 100%; }
 
-        /* Screens */
-        .screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 30%, #1a1a40 0%, var(--bg-dark) 70%); display: none; flex-direction: column; z-index: 200; overflow: hidden; align-items: center; }
-        .top-bar { width: 100%; padding: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
-        .currency-display { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 16px; background: rgba(0,0,0,0.5); padding: 8px 15px; border-radius: 20px; border: 1px solid var(--neon-gold); color: var(--neon-gold); box-shadow: 0 0 10px rgba(255,215,0,0.2); }
-        .back-btn { background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        /* Screens (Scrollable) */
+        .screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 30%, #1a1a40 0%, var(--bg-dark) 70%); display: none; flex-direction: column; z-index: 200; overflow-y: auto; align-items: center; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+        
+        /* Sticky Top Bar */
+        .top-bar { position: sticky; top: 0; width: 100%; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10; background: rgba(5, 5, 16, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .currency-display { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 16px; background: rgba(0,0,0,0.5); padding: 8px 15px; border-radius: 20px; border: 1px solid var(--neon-gold); color: var(--neon-gold); box-shadow: 0 0 10px rgba(255,215,0,0.2); white-space: nowrap; }
+        .back-btn { background: rgba(255,255,255,0.1); width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
         /* Home Screen */
-        .profile-btn { display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(255,255,255,0.05); padding: 5px 15px 5px 5px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); transition: 0.2s; }
+        .profile-btn { display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(255,255,255,0.05); padding: 5px 15px 5px 5px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); transition: 0.2s; flex-shrink: 0; }
         .profile-btn:active { transform: scale(0.95); }
         .profile-avatar { width: 36px; height: 36px; border-radius: 50%; background: #000; border: 2px solid var(--neon-cyan); background-size: cover; background-position: center; }
         .profile-name { font-weight: 700; font-size: 14px; color: #fff; }
         #home-screen .logo { margin-top: 40px; text-align: center; font-family: 'Orbitron', sans-serif; font-weight: 900; text-shadow: 0 0 20px var(--neon-cyan); }
         #home-screen .logo h1 { font-size: 20px; letter-spacing: 4px; color: #fff; margin: 0; opacity: 0.8; }
         #home-screen .logo h2 { font-size: 36px; letter-spacing: 2px; color: var(--neon-cyan); margin: 0; line-height: 1; }
-        .menu-ship-preview { flex-grow: 1; display: flex; align-items: center; justify-content: center; position: relative; width: 100%; }
-        #menu-ship-canvas { width: 300px; height: 300px; }
-        .menu-dock { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 280px; margin-bottom: 40px; }
+        .menu-ship-preview { flex-grow: 1; display: flex; align-items: center; justify-content: center; position: relative; width: 100%; min-height: 200px; }
+        #menu-ship-canvas { width: 300px; height: 300px; max-width: 100%; max-height: 100%; }
+        .menu-dock { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 280px; margin-bottom: 40px; padding: 0 20px; }
         .dock-btn { padding: 15px; font-size: 18px; font-weight: 700; background: rgba(255,255,255,0.03); color: #fff; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; font-family: 'Orbitron', sans-serif; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; backdrop-filter: blur(5px); }
         .dock-btn:active { transform: scale(0.97); background: rgba(255,255,255,0.08); }
         .dock-btn.primary { background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue)); color: #000; border: none; box-shadow: 0 0 20px rgba(0, 255, 204, 0.4); }
@@ -77,10 +79,20 @@
         .dock-btn.coop { border-color: var(--neon-gold); color: var(--neon-gold); }
         .dock-btn.install { border-color: #fff; color: #fff; background: rgba(255,255,255,0.1); display: none; }
 
+        /* Landscape Layout Adjustments */
+        @media screen and (orientation: landscape) {
+            .menu-ship-preview { min-height: auto; flex-grow: 0; margin: 10px 0; }
+            #menu-ship-canvas { width: 180px; height: 180px; }
+            #home-screen .logo { margin-top: 10px; }
+            #home-screen .logo h2 { font-size: 28px; }
+            .menu-dock { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: 600px; margin-bottom: 20px; gap: 10px; }
+            .dock-btn { flex: 1 1 45%; min-width: 150px; padding: 12px; font-size: 14px; }
+        }
+
         /* Modals */
-        #modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 300; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+        #modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 300; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; overflow-y: auto; padding: 20px 0; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
         #modal-overlay.open { opacity: 1; display: flex; }
-        .modal-window { width: 90%; max-width: 350px; background: #111; border: 2px solid var(--neon-cyan); border-radius: 20px; padding: 25px; box-shadow: 0 0 30px rgba(0,255,204,0.2); display: flex; flex-direction: column; align-items: center; gap: 15px; max-height: 90vh; overflow-y: auto; }
+        .modal-window { width: 90%; max-width: 350px; background: #111; border: 2px solid var(--neon-cyan); border-radius: 20px; padding: 25px; box-shadow: 0 0 30px rgba(0,255,204,0.2); display: flex; flex-direction: column; align-items: center; gap: 15px; max-height: 90vh; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
         .modal-title { font-family: 'Orbitron'; font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 10px; }
         .profile-edit-avatar { width: 80px; height: 80px; border-radius: 50%; background: #000; border: 3px solid var(--neon-cyan); background-size: cover; background-position: center; cursor: pointer; position: relative; }
         .profile-edit-avatar::after { content: '✎'; position: absolute; bottom: 0; right: 0; background: var(--neon-cyan); color: #000; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
@@ -107,7 +119,7 @@
         .level-node-path.locked { opacity: 0.5; cursor: not-allowed; }
 
         #shop-screen { justify-content: flex-start; padding-bottom: 50px; }
-        .shop-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+        .shop-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; padding: 0 10px; }
         .shop-tab { padding: 8px 20px; background: #111; border-radius: 20px; font-family: 'Orbitron'; font-size: 12px; cursor: pointer; border: 1px solid #333; }
         .shop-tab.active { background: var(--neon-cyan); color: #000; border-color: var(--neon-cyan); }
         .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; max-width: 400px; padding: 0 20px; }
@@ -182,9 +194,9 @@
         <div class="menu-ship-preview"><canvas id="menu-ship-canvas"></canvas></div>
         <div class="menu-dock">
             <button class="dock-btn primary" onclick="showScreen('level')">NEW GAME</button>
-            <button class="dock-btn secondary" onclick="startGame(userData.highScore)">RESUME (SECTOR <span id="resume-lvl">1</span>)</button>
+            <button class="dock-btn secondary" onclick="startGame(userData.highScore)">RESUME</button>
             <button class="dock-btn" onclick="showScreen('shop')">HANGAR</button>
-            <button class="dock-btn coop" onclick="openCoopModal()">CO-OP MULTIPLAYER</button>
+            <button class="dock-btn coop" onclick="openCoopModal()">CO-OP</button>
             <button class="dock-btn install" id="install-btn">INSTALL APP</button>
         </div>
     </div>
@@ -397,7 +409,7 @@
         const GUNS = { laser: { name: 'Pulse Laser', cost: 0, cd: 150, dmg: 1.0, speed: 18, radius: 5, type: 'laser', color: '#00ffcc', desc: 'Standard balanced energy beam.' }, gatling: { name: 'Gatling Gun', cost: 1200, cd: 70, dmg: 0.4, speed: 22, radius: 3, type: 'laser', color: '#ffff00', desc: 'Extremely fast fire rate, low damage.' }, plasma: { name: 'Plasma Cannon', cost: 2000, cd: 400, dmg: 3.5, speed: 12, radius: 12, type: 'plasma', color: '#00bbff', desc: 'Slow heavy orbs dealing massive damage.' }, rocket: { name: 'Rocket Pod', cost: 3000, cd: 600, dmg: 2.0, speed: 10, radius: 8, type: 'rocket', color: '#ff9f43', desc: 'Fires explosive rockets. AoE damage.' } };
         const UPGRADES = { dmg: { name: 'Weapon Power', desc: '+25% Damage', max: 5, baseCost: 400, costMult: 1.6 }, cool: { name: 'Cooling System', desc: '-15% Heat Gen', max: 5, baseCost: 500, costMult: 1.7 }, guns: { name: 'Gun Mounts', desc: 'Add Multi-Fire', max: 3, baseCost: 1500, costMult: 2.5 } };
 
-        const SAVE_KEY = 'galaxy_strike_v11';
+        const SAVE_KEY = 'galaxy_strike_v13';
         let userData = {
             credits: 0, highScore: 1, totalKills: 0,
             unlockedSkins: ['default'], currentSkin: 'default',
@@ -513,7 +525,6 @@
             document.getElementById('credits-home').innerText = userData.credits;
             document.getElementById('credits-level').innerText = userData.credits;
             document.getElementById('credits-shop').innerText = userData.credits;
-            document.getElementById('resume-lvl').innerText = userData.highScore;
             document.getElementById('home-username').innerText = userData.profile.name;
             document.getElementById('home-avatar').style.backgroundImage = userData.profile.avatar ? `url(${userData.profile.avatar})` : 'none';
         }
@@ -819,11 +830,16 @@
             ultCharge = 0; invulnTime = 40; aberration = 20; screenShake = 30;
             screenFlash = { color: '#ffd700', alpha: 0.8 };
             enemyProjectiles = []; 
-            enemies.forEach((en) => {
+            
+            // Fixed: Safe iteration to prevent undefined errors
+            const toKill = [];
+            enemies.forEach(en => {
                 en.hp -= 10; en.hitFlash = 5;
                 spawnDamageText(en.x, en.y - en.radius, "10", '#ffd700');
-                if (en.hp <= 0) killEnemy(en);
+                if (en.hp <= 0) toKill.push(en);
             });
+            toKill.forEach(en => killEnemy(en));
+
             spawnParticles(player.x, player.y, '#ffd700', 100, 15);
             playSound(100, 0.5, 'sawtooth', 0.2);
         }
@@ -862,10 +878,9 @@
             playSound(gun.type === 'plasma' ? 300 : (gun.type === 'rocket' ? 150 : (gun.type === 'gatling' ? 1200 : 800)), 0.05, 'sawtooth', 0.05);
         }
         
-        // Fixed killEnemy to use object reference to prevent array index bugs
         function killEnemy(en) {
             const idx = enemies.indexOf(en);
-            if (idx === -1) return; // Already dead
+            if (idx === -1) return; 
             enemies.splice(idx, 1);
 
             const xp = en.isBoss ? 500 : 10;
@@ -897,7 +912,7 @@
                     if (en.hp <= 0) toKill.push(en);
                 }
             });
-            toKill.forEach(en => killEnemy(en)); // Safely kill after loop
+            toKill.forEach(en => killEnemy(en)); 
 
             if (Math.hypot(x - player.x, y - player.y) < 100 && invulnTime <= 0) { 
                 if(player.shield > 0) player.shield -= 25; else player.hp -= 15; 
@@ -930,15 +945,18 @@
             if(player.overheated) { player.heat -= 0.8 * dt; if(player.heat <= 0) { player.heat = 0; player.overheated = false; } } 
             else if(!isAtkHeld && player.heat > 0) { player.heat -= 2 * dt; }
 
-            items.forEach((it, i) => { 
+            // Safe item collection loop
+            for (let i = items.length - 1; i >= 0; i--) {
+                const it = items[i];
                 if(Math.hypot(player.x-it.x, player.y-it.y) < ship.radius+it.radius) {
                     if(it.type==='health') { player.hp = Math.min(player.maxHp, player.hp + (player.maxHp * 0.3)); screenFlash = { color: '#00ff00', alpha: 0.3 }; }
                     if(it.type==='shield') { player.shield = 100; screenFlash = { color: '#00bbff', alpha: 0.3 }; }
                     if(it.type==='booster') { player.energy = 100; player.dmgMult = 2; screenFlash = { color: '#ffff00', alpha: 0.3 }; }
                     playSound(1000, 0.1, 'sine', 0.1); items.splice(i, 1);
+                    continue;
                 }
                 it.life -= 1 * dt; if(it.life <= 0) items.splice(i, 1);
-            });
+            }
 
             for (let i = projectiles.length - 1; i >= 0; i--) {
                 const p = projectiles[i]; let nextPX = p.x + p.vx * dt, nextPY = p.y + p.vy * dt;
@@ -1170,4 +1188,4 @@
         };
     </script>
 </body>
-    </html>
+</html>
